@@ -1,4 +1,4 @@
-import {CalculatorService as CalculatorServiceType, Operations} from "../types/types";
+import {CalculatorService as CalculatorServiceType} from "../types/types";
 
 export default class CalculatorService implements CalculatorServiceType {
   private displayValue: string = "0";
@@ -43,7 +43,7 @@ export default class CalculatorService implements CalculatorServiceType {
 
   // Perform calculation
   private performOperation(first: number, second: number, operator: string): number {
-    const operations: Operations = {
+    const operations: Record<string, (a: number, b: number) => number> = {
       "+": (a, b) => a + b,
       "-": (a, b) => a - b,
       "*": (a, b) => a * b,
