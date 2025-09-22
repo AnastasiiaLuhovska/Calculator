@@ -1,0 +1,48 @@
+.button {
+  background: #666;
+  border: 1px solid #555;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 400;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+
+.button:hover {
+  background: #777;
+}
+
+.button:active {
+  background: #555;
+  transform: scale(0.98);
+}
+
+.operator {
+  background: #ff9500;
+}
+
+.operator:hover {
+  background: #ffb143;
+}
+
+.operator:active {
+  background: #cc7700;
+}
+
+.clear {
+  background: #a6a6a6;
+  color: black;
+}
+
+.clear:hover {
+  background: #bfbfbf;
+}
+
+.clear:active {
+  background: #8c8c8c;
+}

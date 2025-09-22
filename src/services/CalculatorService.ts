@@ -1,18 +1,18 @@
-import { CalculatorService as CalculatorServiceType } from "./types";
+import { CalculatorService as CalculatorServiceType } from "../types/types";
 
 export default class CalculatorService implements CalculatorServiceType {
   private displayValue: string = "0";
   private firstOperand: number | null = null;
   private waitingForOperand: boolean = false;
   private operator: string | null = null;
-  private callback: any;
+  private callback: (value: string) => void;
 
-  constructor(callback: any) {
+  constructor(callback: (value: string) => void) {
     this.callback = callback;
   }
 
   // Handle digit or dot input
-  public inputDigit(digit: any): void {
+  public inputDigit(digit: string): void {
     if (this.waitingForOperand) {
       this.displayValue = digit === "." ? "0." : digit;
       this.waitingForOperand = false;
@@ -27,7 +27,7 @@ export default class CalculatorService implements CalculatorServiceType {
   }
 
   // Handle operator input
-  public inputOperator(nextOperator: any): void {
+  public inputOperator(nextOperator: string): void {
     const inputValue = parseFloat(this.displayValue);
     if (this.firstOperand === null) {
       this.firstOperand = inputValue;
@@ -85,7 +85,7 @@ export default class CalculatorService implements CalculatorServiceType {
   }
 
   // Main handler for key input
-  public handleKey = (key: any): void => {
+  public handleKey = (key: string): void => {
     if (/^[0-9]$/.test(key) || key === ".") {
       this.inputDigit(key);
     } else if (["+", "-", "*", "/"].includes(key)) {

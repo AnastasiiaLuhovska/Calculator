@@ -1,0 +1,13 @@
+.panel {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #999;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+
+.panel button {
+  height: 70px;
+  min-width: 70px;
+}
