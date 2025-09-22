@@ -1,4 +1,4 @@
-import { CalculatorService as CalculatorServiceType } from "../types/types";
+import {CalculatorService as CalculatorServiceType, Operations} from "../types/types";
 
 export default class CalculatorService implements CalculatorServiceType {
   private displayValue: string = "0";
@@ -43,18 +43,18 @@ export default class CalculatorService implements CalculatorServiceType {
 
   // Perform calculation
   private performOperation(first: number, second: number, operator: string): number {
-    switch (operator) {
-      case "+":
-        return first + second;
-      case "-":
-        return first - second;
-      case "*":
-        return first * second;
-      case "/":
-        return second !== 0 ? first / second : NaN;
-      default:
-        return second;
+    const operations: Operations = {
+      "+": (a, b) => a + b,
+      "-": (a, b) => a - b,
+      "*": (a, b) => a * b,
+      "/": (a, b) => (b !== 0 ? a / b : NaN),
+    };
+
+    if (operations[operator]) {
+      return operations[operator](first, second);
     }
+
+    return second;
   }
 
   // Handle equals
@@ -97,3 +97,5 @@ export default class CalculatorService implements CalculatorServiceType {
     }
   }
 }
+
+
