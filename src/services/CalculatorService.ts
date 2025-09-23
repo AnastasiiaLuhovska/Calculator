@@ -19,9 +19,9 @@ export default class CalculatorService implements CalculatorServiceType {
     } else {
       if (digit === "." && this.displayValue.includes(".")) return;
       this.displayValue =
-        this.displayValue === "0" && digit !== "."
-          ? digit
-          : this.displayValue + digit;
+          this.displayValue === "0" && digit !== "."
+              ? digit
+              : this.displayValue + digit;
     }
     this.callback(this.displayValue);
   }
@@ -86,14 +86,19 @@ export default class CalculatorService implements CalculatorServiceType {
 
   // Main handler for key input
   public handleKey = (key: string): void => {
-    if (/^[0-9]$/.test(key) || key === ".") {
+    const actions: Record<string, () => void> = {
+      "C": () => this.clear(),
+      "=": () => this.inputEquals(),
+      "+": () => this.inputOperator("+"),
+      "-": () => this.inputOperator("-"),
+      "*": () => this.inputOperator("*"),
+      "/": () => this.inputOperator("/"),
+    };
+
+    if (/^[0-9.]$/.test(key)) {
       this.inputDigit(key);
-    } else if (["+", "-", "*", "/"].includes(key)) {
-      this.inputOperator(key);
-    } else if (key === "=") {
-      this.inputEquals();
-    } else if (key === "C") {
-      this.clear();
+    } else if (actions[key]) {
+      actions[key]();
     }
   }
 }
